@@ -110,16 +110,16 @@ struct AddRarogMainFunctionPass
       builder.create<func::ReturnOp>(loc);
 
       module.push_back(mainFunc);
-    }
 
-    if (!module.lookupSymbol<func::FuncOp>("printMemrefF32")) {
-      auto printType = FunctionType::get(
-          builder.getContext(), {UnrankedTensorType::get(builder.getF32Type())},
-          {});
-      auto printFunc =
-          builder.create<func::FuncOp>(loc, "printMemrefF32", printType);
-      printFunc.setPrivate();
-      module.push_back(printFunc);
+      if (!module.lookupSymbol<func::FuncOp>("printMemrefF32")) {
+        auto printType = FunctionType::get(
+            builder.getContext(),
+            {UnrankedTensorType::get(builder.getF32Type())}, {});
+        auto printFunc =
+            builder.create<func::FuncOp>(loc, "printMemrefF32", printType);
+        printFunc.setPrivate();
+        module.push_back(printFunc);
+      }
     }
   }
 };

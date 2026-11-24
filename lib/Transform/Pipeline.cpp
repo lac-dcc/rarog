@@ -59,16 +59,16 @@ void addRarogBufferizationPipeline(
     OpPassManager &pm, const RarogBufferizationPipelineOptions &options) {
   pm.addPass(rarog::createAddRarogMainFunctionPass());
 
-  // --one-shot-bufferize="bufferize-function-boundaries"
-  bufferization::OneShotBufferizePassOptions bufferizationOptions;
-  bufferizationOptions.bufferizeFunctionBoundaries = true;
-  pm.addPass(bufferization::createOneShotBufferizePass(bufferizationOptions));
+  // // --one-shot-bufferize="bufferize-function-boundaries"
+  // bufferization::OneShotBufferizePassOptions bufferizationOptions;
+  // bufferizationOptions.bufferizeFunctionBoundaries = true;
+  // pm.addPass(bufferization::createOneShotBufferizePass(bufferizationOptions));
 
-  // --buffer-deallocation-pipeline
-  // funcPM.addPass(bufferization::createBufferLoopHoistingPass());
-  bufferization::BufferDeallocationPipelineOptions bufferDeallocOptions;
-  mlir::bufferization::buildBufferDeallocationPipeline(pm,
-                                                       bufferDeallocOptions);
+  // // --buffer-deallocation-pipeline
+  // // funcPM.addPass(bufferization::createBufferLoopHoistingPass());
+  // bufferization::BufferDeallocationPipelineOptions bufferDeallocOptions;
+  // mlir::bufferization::buildBufferDeallocationPipeline(pm,
+  //                                                      bufferDeallocOptions);
   // funcPM.addPass(mlir::bufferization::createOptimizeAllocationLivenessPass());
   // funcPM.addPass(mlir::createConvertBufferizationToMemRefPass());
 

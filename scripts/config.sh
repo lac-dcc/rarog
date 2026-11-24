@@ -27,13 +27,14 @@ MLIR_C_UTILS="${MLIR_LIBS}/libmlir_c_runner_utils.so"
 RAROG_LIBS="${RAROG_ROOT}/utils"
 INSTRUMENTED_MALLOC="${RAROG_LIBS}/libinstrumented_malloc.so"
 STATIC_MALLOC="${RAROG_LIBS}/libstatic_malloc.so"
+SINK="${RAROG_LIBS}/libsink.so"
 
 # Model name
 MODEL_PATH="${MODEL_PATH:-$RAROG_ROOT/onnx_models}"
 MODEL_NAME="${MODEL_NAME:-model_1}"
 
 # ILP file
-ILP_FILE="${RAROG_ROOT}/memory_allocation_output/${MODEL_NAME}_ilp.out"
+ILP_FILE="${RAROG_ROOT}/ilp_allocation_output/${MODEL_NAME}_ilp.out"
 
 # Model intermediate files
 ONNX_MODEL="${MODEL_PATH}/${MODEL_NAME}.onnx"

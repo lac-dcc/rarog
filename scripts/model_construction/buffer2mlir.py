@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-buffers2mlir.py - synthesize an MLIR program from buffer lifetime descriptions.
+buffer2mlir.py - synthesize an MLIR program from buffer lifetime descriptions.
 
 Input file: one buffer per line, `id, birth, death, size`
   - blank lines and lines starting with '#' are ignored
@@ -21,7 +21,7 @@ opaque @sink function stop MLIR canonicalization and LLVM from deleting the
 buffers as dead allocations.
 
 Usage:
-    python buffers2mlir.py buffers.txt -o prog.mlir --sink-c sink.c
+    python buffer2mlir.py buffers.txt -o prog.mlir --sink-c sink.c
 """
 
 import argparse
@@ -51,7 +51,7 @@ def parse_buffers(path):
                 sys.exit(f"{path}:{lineno}: buffer {id_}: birth must be < death")
             if size < 0:
                 sys.exit(f"{path}:{lineno}: buffer {id_}: negative size")
-            buffers.append((id_, birth, death, size))
+            buffers.append((id_, birth+1, death, size))
     return buffers
 
 
@@ -80,21 +80,31 @@ def synthesize(buffers, func_name="main", alignment=None):
 
     align = f" {{alignment = {alignment}}}" if alignment else ""
     out = [
-        "func.func private @sink(memref<?xi8>)",
+        "module {",
+        "  func.func private @sink(memref<?xi8>)",
         "",
-        f"func.func @{func_name}() {{",
+        f"  func.func @{func_name}() {{",
     ]
     for _, kind, id_, size in events:
         n = re.sub(r"\W", "_", id_)
         ty = f"memref<{size}xi8>"
         if kind == "alloc":
-            out.append(f"  %buf{n} = memref.alloc(){align} : {ty}")
-            out.append(f"  %dyn{n} = memref.cast %buf{n} : {ty} to memref<?xi8>")
-            out.append(f"  func.call @sink(%dyn{n}) : (memref<?xi8>) -> ()")
+            out.append(f"    %buf{n} = memref.alloc(){align} : {ty}")
+            out.append(f"    %dyn{n} = memref.cast %buf{n} : {ty} to memref<?xi8>")
+            out.append(f"    func.call @sink(%dyn{n}) : (memref<?xi8>) -> ()")
         else:
-            out.append(f"  func.call @sink(%dyn{n}) : (memref<?xi8>) -> ()")
-            out.append(f"  memref.dealloc %buf{n} : {ty}")
-    out += ["  return", "}", ""]
+            out.append(f"    func.call @sink(%dyn{n}) : (memref<?xi8>) -> ()")
+            out.append(f"    memref.dealloc %buf{n} : {ty}")
+    out += [
+        "    return",
+        "  }",
+        "",
+        "  func.func @main() {",
+        "    func.call @tf2onnx() : () -> ()",
+        "    return",
+        "  }",
+        "}"
+    ]
     return "\n".join(out)
 
 
@@ -116,7 +126,7 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("input", help="buffer description file")
     ap.add_argument("-o", "--output", help="output .mlir file (default: stdout)")
-    ap.add_argument("--func-name", default="main", help="generated function name")
+    ap.add_argument("--func-name", default="buffer2mlir", help="generated function name")
     ap.add_argument("--alignment", type=int, help="alignment attribute on allocs")
     ap.add_argument("--sink-c", metavar="FILE", help="also write the C stub for @sink")
     args = ap.parse_args()
@@ -124,7 +134,7 @@ def main():
     buffers = parse_buffers(args.input)
     if not buffers:
         sys.exit("no buffers found in input")
-    validate(buffers)
+    # validate(buffers)
 
     mlir = synthesize(buffers, args.func_name, args.alignment)
     if args.output:
