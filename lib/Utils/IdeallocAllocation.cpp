@@ -9,7 +9,7 @@
 namespace rarog {
 
 std::pair<llvm::SmallVector<size_t>, size_t> idealloc_allocation(
-  llvm::SmallVector<std::tuple<size_t, size_t, size_t>> buffers) {
+    llvm::SmallVector<std::tuple<size_t, size_t, size_t>> buffers) {
 
   llvm::SmallVector<size_t> allocationDecisions;
 
@@ -23,9 +23,9 @@ std::pair<llvm::SmallVector<size_t>, size_t> idealloc_allocation(
 
   JobSet jobs = jobset::init(std::move(_jobs));
 
-  double                max_frag = 1.0;
-  std::size_t           start     = 0;
-  std::uint32_t         max_lives = 30000;
+  double max_frag = 1.0;
+  std::size_t start = 0;
+  std::uint32_t max_lives = 30000;
 
   auto [placement, sz] = idealloc(std::move(jobs), max_frag, start, max_lives);
 

@@ -25,20 +25,17 @@ $MLIR_RUNNER $INSTRUMENTED_MODEL \
     --shared-libs=$MLIR_C_UTILS > /dev/null 2> $INSTRUMENTED_OUTPUT
 
 
-mkdir -p "${RAROG_ROOT}/ilp_allocation_input"
+# mkdir -p "${RAROG_ROOT}/ilp_allocation_input"
 
-OUTPUT_FILE="${RAROG_ROOT}/ilp_allocation_input/${MODEL_NAME}.in"
+# OUTPUT_FILE="${RAROG_ROOT}/ilp_allocation_input/${MODEL_NAME}.in"
 
-$RAROG_OPT_PATH \
-    --rarog-lowering-pipeline="$ALLOCATION_HOISTING $DEALLOCATION_HOISTING" \
-    --memory-allocation-instantiation="result-file=${INSTRUMENTED_OUTPUT}" \
-    $LINALG_MODEL -o /dev/null > $OUTPUT_FILE
+# $RAROG_OPT_PATH \
+#     --rarog-lowering-pipeline="$ALLOCATION_HOISTING $DEALLOCATION_HOISTING" \
+#     --memory-allocation-instantiation="result-file=${INSTRUMENTED_OUTPUT}" \
+#     $LINALG_MODEL -o /dev/null > $OUTPUT_FILE
 
-python3 "${RAROG_ROOT}/ilp/gurobi.py" $OUTPUT_FILE
+# python3 "${RAROG_ROOT}/ilp/gurobi.py" $OUTPUT_FILE
 
-# export ALLOCATION_HEURISTIC=ilp
+export ALLOCATION_HEURISTIC=idealloc
 
-# if ! [ -f $STATIC_MODEL ] || $FRESH
-# then
-#     bash "${RAROG_ROOT}/scripts/lower_static_allocation.sh" $@
-# fi
+bash "${RAROG_ROOT}/scripts/lower_static_allocation.sh" $@
