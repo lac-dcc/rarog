@@ -1,8 +1,8 @@
 #!/bin/bash
 
-RAROG_ROOT="$(cd "$(dirname ${BASH_SOURCE[0]})/.." && pwd)"
+RAROG_ROOT="$(cd "$(dirname ${BASH_SOURCE[0]})/../.." && pwd)"
 
-source ${RAROG_ROOT}/scripts/config.sh
+source ${RAROG_ROOT}/scripts/main/config.sh
 source $PYTHON_VENV_PATH
 
 mkdir -p tmp

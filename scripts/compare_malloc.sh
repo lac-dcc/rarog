@@ -2,7 +2,7 @@
 
 RAROG_ROOT="$(cd "$(dirname ${BASH_SOURCE[0]})/.." && pwd)"
 
-source "${RAROG_ROOT}/scripts/config_args.sh" $@
+source "${RAROG_ROOT}/scripts/main/config_args.sh" $@
 RETURN_CODE=$?
 if [[ $RETURN_CODE != 0 ]]
 then

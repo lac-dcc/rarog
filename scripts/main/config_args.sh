@@ -11,7 +11,7 @@ usage() {
     exit 1
 }
 
-RAROG_ROOT="$(cd "$(dirname ${BASH_SOURCE[0]})/.." && pwd)"
+RAROG_ROOT="$(cd "$(dirname ${BASH_SOURCE[0]})/../.." && pwd)"
 RAROG_OPT_PATH="${RAROG_ROOT}/build/bin/rarog-opt"
 ALLOCATION_HOISTING=""
 DEALLOCATION_HOISTING=""
@@ -26,7 +26,7 @@ while getopts "adfh" OPTION; do
  esac
 done
 
-source "${RAROG_ROOT}/scripts/config.sh"
+source "${RAROG_ROOT}/scripts/main/config.sh"
 RETURN_CODE=$?
 if [[ $RETURN_CODE != 0 ]]
 then

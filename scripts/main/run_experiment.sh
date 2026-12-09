@@ -1,6 +1,6 @@
 #!/bin/bash
 
-RAROG_ROOT="$(cd "$(dirname ${BASH_SOURCE[0]})/.." && pwd)"
+RAROG_ROOT="$(cd "$(dirname ${BASH_SOURCE[0]})/../.." && pwd)"
 RAROG_OPT_PATH="${RAROG_ROOT}/build/bin/rarog-opt"
 
 BENNU_MODELS="alexnet googlenet inception_v3 mnasnet1_0 mobilenet_v2 resnet101 resnet152 resnet18 resnet34 resnet50 shufflenet squeezenet"

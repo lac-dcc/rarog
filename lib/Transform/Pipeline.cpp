@@ -25,6 +25,15 @@ using namespace mlir;
 
 struct RarogBufferizationPipelineOptions
     : public PassPipelineOptions<RarogBufferizationPipelineOptions> {
+  Option<bool> addMainFunction{
+      *this, "add-main-function",
+      llvm::cl::desc("Add a main function for programs without them"),
+      llvm::cl::init(true)};
+
+  Option<bool> runMlirBufferization{
+      *this, "run-mlir-bufferization",
+      llvm::cl::desc("Run MLIR bufferization passes"), llvm::cl::init(true)};
+
   Option<bool> enableReorderFrees{*this, "enable-reorder-frees",
                                   llvm::cl::desc("Enable reorder-frees pass"),
                                   llvm::cl::init(false)};
@@ -57,20 +66,25 @@ namespace {
 
 void addRarogBufferizationPipeline(
     OpPassManager &pm, const RarogBufferizationPipelineOptions &options) {
-  pm.addPass(rarog::createAddRarogMainFunctionPass());
 
-  // // --one-shot-bufferize="bufferize-function-boundaries"
-  // bufferization::OneShotBufferizePassOptions bufferizationOptions;
-  // bufferizationOptions.bufferizeFunctionBoundaries = true;
-  // pm.addPass(bufferization::createOneShotBufferizePass(bufferizationOptions));
+  if (options.addMainFunction) {
+    pm.addPass(rarog::createAddRarogMainFunctionPass());
+  }
 
-  // // --buffer-deallocation-pipeline
-  // // funcPM.addPass(bufferization::createBufferLoopHoistingPass());
-  // bufferization::BufferDeallocationPipelineOptions bufferDeallocOptions;
-  // mlir::bufferization::buildBufferDeallocationPipeline(pm,
-  //                                                      bufferDeallocOptions);
-  // funcPM.addPass(mlir::bufferization::createOptimizeAllocationLivenessPass());
-  // funcPM.addPass(mlir::createConvertBufferizationToMemRefPass());
+  if (options.runMlirBufferization) {
+    // --one-shot-bufferize="bufferize-function-boundaries"
+    bufferization::OneShotBufferizePassOptions bufferizationOptions;
+    bufferizationOptions.bufferizeFunctionBoundaries = true;
+    pm.addPass(bufferization::createOneShotBufferizePass(bufferizationOptions));
+
+    // --buffer-deallocation-pipeline
+    // funcPM.addPass(bufferization::createBufferLoopHoistingPass());
+    bufferization::BufferDeallocationPipelineOptions bufferDeallocOptions;
+    mlir::bufferization::buildBufferDeallocationPipeline(pm,
+                                                         bufferDeallocOptions);
+    // funcPM.addPass(mlir::bufferization::createOptimizeAllocationLivenessPass());
+    // funcPM.addPass(mlir::createConvertBufferizationToMemRefPass());
+  }
 
   if (options.enableReorderMallocs) {
     // Hoist memref.alloc instructions close to first use of allocated buffer

@@ -3,7 +3,7 @@
 RAROG_ROOT="$(cd "$(dirname ${BASH_SOURCE[0]})/../.." && pwd)"
 export MODEL_NAME="prog"
 
-source "${RAROG_ROOT}/scripts/config_args.sh" $@
+source "${RAROG_ROOT}/scripts/main/config_args.sh" $@
 source $PYTHON_VENV_PATH
 
 mkdir -p "${RAROG_ROOT}/tmp"

@@ -1,4 +1,3 @@
-.env
 tmp/
 venv/
 *.onnx
@@ -19,3 +18,7 @@ __pycache__/
 !ilp_allocation_output/model_1.out
 results/
 Results/
+
+# Confidential files
+Next_Steps.md
+.env
