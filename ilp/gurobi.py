@@ -1,7 +1,10 @@
 import sys
+import os
 import gurobipy as gp
 from gurobipy import GRB, Var
 from dataclasses import dataclass
+
+gurobi_timeout = int(os.environ.get("GUROBI_TIMEOUT", "60"))
 
 # 1. Data Definition
 # Load buffers from file. File format: one buffer per line:
@@ -53,6 +56,7 @@ if not buffers:
 
 # 2. Create Gurobi Model
 model = gp.Model("OptimalMemoryAllocator")
+model.Params.TimeLimit = gurobi_timeout
 
 # Numerical Precision Settings (Prevents Big-M tolerance leakage)
 model.Params.IntegralityFocus = 1

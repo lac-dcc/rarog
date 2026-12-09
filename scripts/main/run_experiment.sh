@@ -10,15 +10,16 @@ GET_STATISTICS_SCRIPT="${RAROG_ROOT}/scripts/get_statistics.py"
 GEN_CSV_SCRIPT="${RAROG_ROOT}/scripts/gen_csv.py"
 
 export MODEL_PATH="${MODEL_PATH:-$HOME/repos/bennu/models}"
-export TMP_RESULTS_PATH="${RAROG_ROOT}/tmp"
 export JSON_RESULTS_PATH="${RAROG_ROOT}/Results/Malloc/json/MLIR"
 export CSV_RESULT_PATH="${RAROG_ROOT}/Results/Malloc/csv/"
 
-mkdir -p $JSON_RESULTS_PATH $CSV_RESULT_PATH $TMP_RESULTS_PATH
+mkdir -p $JSON_RESULTS_PATH $CSV_RESULT_PATH
 
 for i in $BENNU_MODELS; do
     export MODEL_NAME=$i
+    export TMP_RESULTS_PATH=${RAROG_ROOT}/tmp/$MODEL_NAME
     export ALLOCATION_HEURISTIC=ilp
+    mkdir -p $TMP_RESULTS_PATH
     echo "Processing model ${i}"
     bash $COMPARE_MALLOC_SCRIPT -df
     if [[ $? = 0 ]]; then

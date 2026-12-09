@@ -37,43 +37,57 @@ MODEL_NAME="${MODEL_NAME:-model_1}"
 ILP_FILE="${RAROG_ROOT}/ilp_allocation_output/${MODEL_NAME}_ilp.out"
 
 # Model intermediate files
+TMP_RESULTS_PATH=${TMP_RESULTS_PATH:-$RAROG_ROOT/tmp}
 ONNX_MODEL="${MODEL_PATH}/${MODEL_NAME}.onnx"
-MLIR_MODEL="${RAROG_ROOT}/tmp/${MODEL_NAME}.mlir"
+MLIR_MODEL="${TMP_RESULTS_PATH}/${MODEL_NAME}.mlir"
 
-LINALG_MODEL="${RAROG_ROOT}/tmp/${MODEL_NAME}_linalg.mlir"
 
-DYNAMIC_MODEL="${RAROG_ROOT}/tmp/${MODEL_NAME}_dynamic.mlir"
-DYNAMIC_LL_FILE="${RAROG_ROOT}/tmp/${MODEL_NAME}_dynamic.ll"
+LINALG_MODEL="${TMP_RESULTS_PATH}/${MODEL_NAME}_linalg.mlir"
 
-INSTRUMENTED_MODEL="${RAROG_ROOT}/tmp/${MODEL_NAME}_instrumented.mlir"
+LOWERED_MODEL="${TMP_RESULTS_PATH}/${MODEL_NAME}_lowered.mlir"
+MODEL_LL_FILE="${TMP_RESULTS_PATH}/${MODEL_NAME}.ll"
+MODEL_BINARY="${TMP_RESULTS_PATH}/${MODEL_NAME}"
 
-STATIC_MODEL="${RAROG_ROOT}/tmp/${MODEL_NAME}_static.mlir"
-STATIC_LL_FILE="${RAROG_ROOT}/tmp/${MODEL_NAME}_static.ll"
+LOWERING_LOG="${TMP_RESULTS_PATH}/${MODEL_NAME}_lowering.log"
+TRANSLATION_LOG="${TMP_RESULTS_PATH}/${MODEL_NAME}_translation.log"
+COMPILATION_LOG="${TMP_RESULTS_PATH}/${MODEL_NAME}_compilation.log"
+EXECUTION_LOG="${TMP_RESULTS_PATH}/${MODEL_NAME}_execution.log"
+BINARY_LOG="${TMP_RESULTS_PATH}/${MODEL_NAME}.log"
 
-# Model binaries
-DYNAMIC_BINARY="${RAROG_ROOT}/tmp/${MODEL_NAME}_dynamic"
+MODEL_OUTPUT="${TMP_RESULTS_PATH}/${MODEL_NAME}_output.txt"
 
-STATIC_BINARY="${RAROG_ROOT}/tmp/${MODEL_NAME}_static"
+# DYNAMIC_MODEL="${TMP_RESULTS_PATH}/${MODEL_NAME}_dynamic.mlir"
+# DYNAMIC_LL_FILE="${TMP_RESULTS_PATH}/${MODEL_NAME}_dynamic.ll"
 
-# Model log files
-DYNAMIC_LOWERING_LOG="${RAROG_ROOT}/tmp/${MODEL_NAME}_dynamic_lowering.log"
-DYNAMIC_TRANSLATION_LOG="${RAROG_ROOT}/tmp/${MODEL_NAME}_dynamic_translation.log"
-DYNAMIC_COMPILATION_LOG="${RAROG_ROOT}/tmp/${MODEL_NAME}_dynamic_compilation.log"
-DYNAMIC_EXECUTION_LOG="${RAROG_ROOT}/tmp/${MODEL_NAME}_dynamic_execution.log"
-DYNAMIC_LOG="${RAROG_ROOT}/tmp/${MODEL_NAME}_dynamic.log"
+# INSTRUMENTED_MODEL="${TMP_RESULTS_PATH}/${MODEL_NAME}_instrumented.mlir"
 
-STATIC_LOWERING_LOG="${RAROG_ROOT}/tmp/${MODEL_NAME}_static_lowering.log"
-STATIC_TRANSLATION_LOG="${RAROG_ROOT}/tmp/${MODEL_NAME}_static_translation.log"
-STATIC_COMPILATION_LOG="${RAROG_ROOT}/tmp/${MODEL_NAME}_static_compilation.log"
-STATIC_EXECUTION_LOG="${RAROG_ROOT}/tmp/${MODEL_NAME}_static_execution.log"
-STATIC_LOG="${RAROG_ROOT}/tmp/${MODEL_NAME}_static.log"
+# STATIC_MODEL="${TMP_RESULTS_PATH}/${MODEL_NAME}_static.mlir"
+# STATIC_LL_FILE="${TMP_RESULTS_PATH}/${MODEL_NAME}_static.ll"
 
-# Model outputs
-INSTRUMENTED_OUTPUT="${RAROG_ROOT}/tmp/${MODEL_NAME}_instrumented.txt"
+# # Model binaries
+# DYNAMIC_BINARY="${TMP_RESULTS_PATH}/${MODEL_NAME}_dynamic"
 
-DYNAMIC_OUTPUT="${RAROG_ROOT}/tmp/${MODEL_NAME}_output_dynamic.txt"
+# STATIC_BINARY="${TMP_RESULTS_PATH}/${MODEL_NAME}_static"
 
-STATIC_OUTPUT="${RAROG_ROOT}/tmp/${MODEL_NAME}_output_static.txt"
+# # Model log files
+# DYNAMIC_LOWERING_LOG="${TMP_RESULTS_PATH}/${MODEL_NAME}_dynamic_lowering.log"
+# DYNAMIC_TRANSLATION_LOG="${TMP_RESULTS_PATH}/${MODEL_NAME}_dynamic_translation.log"
+# DYNAMIC_COMPILATION_LOG="${TMP_RESULTS_PATH}/${MODEL_NAME}_dynamic_compilation.log"
+# DYNAMIC_EXECUTION_LOG="${TMP_RESULTS_PATH}/${MODEL_NAME}_dynamic_execution.log"
+# DYNAMIC_LOG="${TMP_RESULTS_PATH}/${MODEL_NAME}_dynamic.log"
+
+# STATIC_LOWERING_LOG="${TMP_RESULTS_PATH}/${MODEL_NAME}_static_lowering.log"
+# STATIC_TRANSLATION_LOG="${TMP_RESULTS_PATH}/${MODEL_NAME}_static_translation.log"
+# STATIC_COMPILATION_LOG="${TMP_RESULTS_PATH}/${MODEL_NAME}_static_compilation.log"
+# STATIC_EXECUTION_LOG="${TMP_RESULTS_PATH}/${MODEL_NAME}_static_execution.log"
+# STATIC_LOG="${TMP_RESULTS_PATH}/${MODEL_NAME}_static.log"
+
+# # Model outputs
+# INSTRUMENTED_OUTPUT="${TMP_RESULTS_PATH}/${MODEL_NAME}_instrumented.txt"
+
+# DYNAMIC_OUTPUT="${TMP_RESULTS_PATH}/${MODEL_NAME}_output_dynamic.txt"
+
+# STATIC_OUTPUT="${TMP_RESULTS_PATH}/${MODEL_NAME}_output_static.txt"
 
 # Compile rarog-opt
 if ! [ -f $RAROG_OPT_PATH ]
