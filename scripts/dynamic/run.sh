@@ -9,13 +9,13 @@ then
     exit $RETURN_CODE
 fi
 
-if ! [ -f $DYNAMIC_MODEL ] || $FRESH
+if ! [ -f $LOWERED_MODEL ] || $FRESH
 then
     bash "${RAROG_ROOT}/scripts/dynamic/lower.sh" $@
 fi
 
 /usr/bin/time --format="\ntime elapsed: %es\nmax memory used: %Mkb\nCPU used: %P" \
-    $MLIR_RUNNER $DYNAMIC_MODEL \
+    $MLIR_RUNNER $LOWERED_MODEL \
     --entry-point-result=void \
     --shared-libs=$MLIR_UTILS \
     --shared-libs=$MLIR_C_UTILS

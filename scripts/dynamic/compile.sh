@@ -9,15 +9,15 @@ then
     exit $RETURN_CODE
 fi
 
-if ! [ -f $DYNAMIC_MODEL ] || $FRESH
+if ! [ -f $LOWERED_MODEL ] || $FRESH
 then
     bash "${RAROG_ROOT}/scripts/dynamic/lower.sh" $@
 fi
 
-/usr/bin/time --format="time elapsed: %e\nmax memory used: %M\n" -o "$DYNAMIC_TRANSLATION_LOG" \
-    $MLIR_TRANSLATE --mlir-to-llvmir $DYNAMIC_MODEL -o $DYNAMIC_LL_FILE
+/usr/bin/time --format="time elapsed: %e\nmax memory used: %M\n" -o "$TRANSLATION_LOG" \
+    $MLIR_TRANSLATE --mlir-to-llvmir $LOWERED_MODEL -o $MODEL_LL_FILE
 
-/usr/bin/time --format="time elapsed: %e\nmax memory used: %M\n" -o "$DYNAMIC_COMPILATION_LOG" \
+/usr/bin/time --format="time elapsed: %e\nmax memory used: %M\n" -o "$COMPILATION_LOG" \
     $CLANG -fuse-ld=lld \
     -Wno-override-module \
     -Wl,-rpath,$MLIR_LIBS \
@@ -25,4 +25,4 @@ fi
     -lmlir_runner_utils \
     -lmlir_c_runner_utils \
     -lm -o2 \
-    $DYNAMIC_LL_FILE -o $DYNAMIC_BINARY
+    $MODEL_LL_FILE -o $MODEL_BINARY

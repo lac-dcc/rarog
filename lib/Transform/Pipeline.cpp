@@ -109,32 +109,32 @@ void addRarogLoweringPipeline(
     OpPassManager &pm, const RarogBufferizationPipelineOptions &options) {
   addRarogBufferizationPipeline(pm, options);
 
-  // // --convert-linalg-to-loops
-  // pm.addPass(createConvertLinalgToLoopsPass());
-  // // --expand-strided-metadata
-  // pm.addPass(memref::createExpandStridedMetadataPass());
-  // // --lower-affine
-  // pm.addPass(createLowerAffinePass());
-  // // --convert-vector-to-llvm
-  // pm.addPass(createConvertVectorToLLVMPass());
-  // // --convert-math-to-llvm
-  // pm.addPass(createConvertMathToLLVMPass());
-  // // --convert-math-to-libm
-  // pm.addPass(createConvertMathToLibmPass());
-  // // --convert-scf-to-cf
-  // pm.addPass(createSCFToControlFlowPass());
-  // // --convert-arith-to-llvm
-  // pm.addPass(createArithToLLVMConversionPass());
-  // // --convert-func-to-llvm
-  // pm.addPass(createConvertFuncToLLVMPass());
-  // // --convert-cf-to-llvm
-  // pm.addPass(createConvertControlFlowToLLVMPass());
-  // // --finalize-memref-to-llvm
-  // pm.addPass(createFinalizeMemRefToLLVMConversionPass());
-  // // --reconcile-unrealized-casts
-  // pm.addPass(createReconcileUnrealizedCastsPass());
-  // // --canonicalize
-  // pm.addPass(createCanonicalizerPass());
+  // --convert-linalg-to-loops
+  pm.addPass(createConvertLinalgToLoopsPass());
+  // --expand-strided-metadata
+  pm.addPass(memref::createExpandStridedMetadataPass());
+  // --lower-affine
+  pm.addPass(createLowerAffinePass());
+  // --convert-vector-to-llvm
+  pm.addPass(createConvertVectorToLLVMPass());
+  // --convert-math-to-llvm
+  pm.addPass(createConvertMathToLLVMPass());
+  // --convert-math-to-libm
+  pm.addPass(createConvertMathToLibmPass());
+  // --convert-scf-to-cf
+  pm.addPass(createSCFToControlFlowPass());
+  // --convert-arith-to-llvm
+  pm.addPass(createArithToLLVMConversionPass());
+  // --convert-func-to-llvm
+  pm.addPass(createConvertFuncToLLVMPass());
+  // --convert-cf-to-llvm
+  pm.addPass(createConvertControlFlowToLLVMPass());
+  // --finalize-memref-to-llvm
+  pm.addPass(createFinalizeMemRefToLLVMConversionPass());
+  // --reconcile-unrealized-casts
+  pm.addPass(createReconcileUnrealizedCastsPass());
+  // --canonicalize
+  pm.addPass(createCanonicalizerPass());
 }
 
 void addInstrumentMallocPipeline(OpPassManager &pm) {
