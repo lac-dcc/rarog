@@ -1,6 +1,7 @@
 #!/bin/bash
 
 RAROG_ROOT="$(cd "$(dirname ${BASH_SOURCE[0]})/../.." && pwd)"
+export ALLOCATION_TYPE="instrumented"
 
 source "${RAROG_ROOT}/scripts/main/config_args.sh" $@
 RETURN_CODE=$?
@@ -17,4 +18,4 @@ fi
 $RAROG_OPT_PATH \
     --rarog-lowering-pipeline="$ALLOCATION_HOISTING $DEALLOCATION_HOISTING" \
     --instrument-malloc \
-    $LINALG_MODEL -o $INSTRUMENTED_MODEL
+    $LINALG_MODEL -o $LOWERED_MODEL

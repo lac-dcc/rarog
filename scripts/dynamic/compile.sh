@@ -1,6 +1,7 @@
 #!/bin/bash
 
 RAROG_ROOT="$(cd "$(dirname ${BASH_SOURCE[0]})/../.." && pwd)"
+export ALLOCATION_TYPE="dynamic"
 
 source "${RAROG_ROOT}/scripts/main/config_args.sh" $@
 RETURN_CODE=$?
