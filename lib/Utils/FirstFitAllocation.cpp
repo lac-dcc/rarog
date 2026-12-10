@@ -43,16 +43,18 @@ std::pair<llvm::SmallVector<size_t>, size_t> first_fit_allocation(
   for (auto [pos, allocPos, size] : events) {
     if (pos == allocPos) {
       size_t offset = allocate(size, freeIntervals);
-      llvm::outs() << "\nAllocated buffer of size " << size << " at position "
-                   << offset << "\n";
+      // llvm::outs() << "\nAllocated buffer of size " << size << " at position
+      // "
+      //              << offset << "\n";
       bufferOffset[allocPos] = offset;
       allocationDecisions.emplace_back(offset);
       neededSize = std::max(neededSize, offset + size);
     } else {
       size_t offset = bufferOffset.at(allocPos);
       deallocate(offset, size, freeIntervals);
-      llvm::outs() << "\nDeallocated buffer of size " << size << " at position "
-                   << offset << "\n";
+      // llvm::outs() << "\nDeallocated buffer of size " << size << " at
+      // position "
+      //              << offset << "\n";
     }
   }
 

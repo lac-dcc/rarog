@@ -1,6 +1,7 @@
 #!/bin/bash
 
 RAROG_ROOT="$(cd "$(dirname ${BASH_SOURCE[0]})/../.." && pwd)"
+export ALLOCATION_TYPE="static"
 
 source "${RAROG_ROOT}/scripts/main/config_args.sh" $@
 RETURN_CODE=$?
@@ -9,22 +10,22 @@ then
     exit $RETURN_CODE
 fi
 
-if ! [ -f $STATIC_MODEL ] || $FRESH
+if ! [ -f $LOWERED_MODEL ] || $FRESH
 then
     bash "${RAROG_ROOT}/scripts/static/lower.sh" $@
 fi
 
 
-if ! [ -f $STATIC_LL_FILE ] || $FRESH
+if ! [ -f $MODEL_LL_FILE ] || $FRESH
 then
-    /usr/bin/time --format="time elapsed: %e\nmax memory used: %M\n" -o "$STATIC_TRANSLATION_LOG" \
-        $MLIR_TRANSLATE --mlir-to-llvmir $STATIC_MODEL -o $STATIC_LL_FILE
+    /usr/bin/time --format="time elapsed: %e\nmax memory used: %M\n" -o "$TRANSLATION_LOG" \
+        $MLIR_TRANSLATE --mlir-to-llvmir $LOWERED_MODEL -o $MODEL_LL_FILE
 fi
 
-if ! [ -f $STATIC_BINARY ] || $FRESH
+if ! [ -f $MODEL_BINARY ] || $FRESH
 then
 
-/usr/bin/time --format="time elapsed: %e\nmax memory used: %M\n" -o "$STATIC_COMPILATION_LOG" \
+/usr/bin/time --format="time elapsed: %e\nmax memory used: %M\n" -o "$COMPILATION_LOG" \
     $CLANG -fuse-ld=lld \
     -Wno-override-module \
     -Wl,-rpath,$MLIR_LIBS \
@@ -36,6 +37,6 @@ then
     -l instrumented_malloc \
     -l static_malloc \
     -lm -o2 \
-    $STATIC_LL_FILE -o $STATIC_BINARY
+    $MODEL_LL_FILE -o $MODEL_BINARY
 
 fi
