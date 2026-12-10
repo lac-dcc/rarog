@@ -35,6 +35,8 @@ struct AddRarogMainFunctionPass
     if (!targetFunc)
       return;
 
+    llvm::outs() << targetFunc.getName() << "\n";
+
     if (!module.lookupSymbol<func::FuncOp>("main")) {
       auto mainFuncType = FunctionType::get(builder.getContext(), {}, {});
       auto mainFunc = builder.create<func::FuncOp>(loc, "main", mainFuncType);
@@ -43,6 +45,7 @@ struct AddRarogMainFunctionPass
       OpBuilder::InsertionGuard guard(builder);
       builder.setInsertionPointToStart(mainFunc.addEntryBlock());
 
+      llvm::outs() << "Creating c0\n";
       // %c0 = arith.constant 1.0 : f32
       Value c0 =
           builder.create<arith::ConstantOp>(loc, builder.getF32FloatAttr(1.0f));
@@ -55,11 +58,13 @@ struct AddRarogMainFunctionPass
         emptyType =
             RankedTensorType::get({1, 3, 224, 224}, builder.getF32Type());
       }
+      llvm::outs() << "Creating i0\n";
       Value i0 = builder.create<tensor::EmptyOp>(loc, emptyType.getShape(),
                                                  emptyType.getElementType());
 
       // %i1 = linalg.fill ins(%c0 : f32) outs(%i0 : tensor<1x32x32x3xf32>) ->
       // tensor<1x32x32x3xf32>
+      llvm::outs() << "Creating i1\n";
       auto fillOp = builder.create<linalg::FillOp>(loc, c0, i0);
       Value i1 = fillOp.getResult(0);
 
@@ -72,6 +77,7 @@ struct AddRarogMainFunctionPass
       } else {
         dynType = RankedTensorType::get({1, 3, 224, 224}, builder.getF32Type());
       }
+      llvm::outs() << "Creating cast\n";
       Value cast = builder.create<tensor::CastOp>(loc, dynType, i1);
 
       // %i2 = func.call @torchJit(%cast) : (tensor<?x32x32x3xf32>) ->
@@ -90,6 +96,7 @@ struct AddRarogMainFunctionPass
 
       func::CallOp callFunc;
 
+      llvm::outs() << "Creating i2\n";
       if (targetFunc.getName() == "tf2onnx") {
         callFunc = builder.create<func::CallOp>(loc, "tf2onnx",
                                                 callType.getResults(), cast);
@@ -101,25 +108,35 @@ struct AddRarogMainFunctionPass
 
       // %cast_0 = tensor.cast %i2 : tensor<?x10xf32> to tensor<*xf32>
       auto unrankedType = UnrankedTensorType::get(builder.getF32Type());
+      llvm::outs() << "Creating cast_0\n";
       Value cast_0 = builder.create<tensor::CastOp>(loc, unrankedType, i2);
 
       // func.call @printMemrefF32(%cast_0) : (tensor<*xf32>) -> ()
+      llvm::outs() << "Creating callOp(printMemrefF32\n";
       builder.create<func::CallOp>(loc, "printMemrefF32", TypeRange{}, cast_0);
 
       // return
+      llvm::outs() << "Creating ret\n";
       builder.create<func::ReturnOp>(loc);
 
+      llvm::outs() << "Adding main function to module\n";
       module.push_back(mainFunc);
 
+      llvm::outs() << "Creating printMemrefF32 external reference\n";
       if (!module.lookupSymbol<func::FuncOp>("printMemrefF32")) {
         auto printType = FunctionType::get(
             builder.getContext(),
             {UnrankedTensorType::get(builder.getF32Type())}, {});
+        llvm::outs() << "\tCreating funcOp\n";
         auto printFunc =
             builder.create<func::FuncOp>(loc, "printMemrefF32", printType);
         printFunc.setPrivate();
+        llvm::outs() << "\tPushing back to module\n";
+        printFunc.dump();
         module.push_back(printFunc);
+        llvm::outs() << "\tSuccess\n";
       }
+      llvm::outs() << "Success\n";
     }
   }
 };

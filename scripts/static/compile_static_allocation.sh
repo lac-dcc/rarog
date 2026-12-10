@@ -11,7 +11,7 @@ fi
 
 if ! [ -f $STATIC_MODEL ] || $FRESH
 then
-    bash "${RAROG_ROOT}/scripts/lower_static_allocation.sh" $@
+    bash "${RAROG_ROOT}/scripts/static/lower.sh" $@
 fi
 
 

@@ -5,7 +5,7 @@ RAROG_ROOT="$(cd "$(dirname ${BASH_SOURCE[0]})/../.." && pwd)"
 source ${RAROG_ROOT}/scripts/main/config.sh
 source $PYTHON_VENV_PATH
 
-mkdir -p tmp
+mkdir -p $TMP_RESULTS_PATH
 
 # Convert ONNX model to MLIR (torch dialect)
 if ! [ -f $MLIR_MODEL ]; then
