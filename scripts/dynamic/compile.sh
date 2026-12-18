@@ -22,8 +22,11 @@ fi
     $CLANG -fuse-ld=lld \
     -Wno-override-module \
     -Wl,-rpath,$MLIR_LIBS \
+    -Wl,-rpath,$RAROG_LIBS \
     -L $MLIR_LIBS \
-    -lmlir_runner_utils \
-    -lmlir_c_runner_utils \
+    -L $RAROG_LIBS \
+    -l mlir_runner_utils \
+    -l mlir_c_runner_utils \
+    -l sink\
     -lm -o2 \
     $MODEL_LL_FILE -o $MODEL_BINARY

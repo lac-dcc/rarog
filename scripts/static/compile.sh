@@ -15,7 +15,6 @@ then
     bash "${RAROG_ROOT}/scripts/static/lower.sh" $@
 fi
 
-
 if ! [ -f $MODEL_LL_FILE ] || $FRESH
 then
     /usr/bin/time --format="time elapsed: %e\nmax memory used: %M\n" -o "$TRANSLATION_LOG" \
@@ -24,19 +23,18 @@ fi
 
 if ! [ -f $MODEL_BINARY ] || $FRESH
 then
-
-/usr/bin/time --format="time elapsed: %e\nmax memory used: %M\n" -o "$COMPILATION_LOG" \
-    $CLANG -fuse-ld=lld \
-    -Wno-override-module \
-    -Wl,-rpath,$MLIR_LIBS \
-    -Wl,-rpath,$RAROG_LIBS \
-    -L $MLIR_LIBS \
-    -L $RAROG_LIBS \
-    -l mlir_runner_utils \
-    -l mlir_c_runner_utils \
-    -l instrumented_malloc \
-    -l static_malloc \
-    -lm -o2 \
-    $MODEL_LL_FILE -o $MODEL_BINARY
-
+    /usr/bin/time --format="time elapsed: %e\nmax memory used: %M\n" -o "$COMPILATION_LOG" \
+        $CLANG -fuse-ld=lld \
+        -Wno-override-module \
+        -Wl,-rpath,$MLIR_LIBS \
+        -Wl,-rpath,$RAROG_LIBS \
+        -L $MLIR_LIBS \
+        -L $RAROG_LIBS \
+        -l mlir_runner_utils \
+        -l mlir_c_runner_utils \
+        -l instrumented_malloc \
+        -l static_malloc \
+        -l sink \
+        -lm -o2 \
+        $MODEL_LL_FILE -o $MODEL_BINARY
 fi

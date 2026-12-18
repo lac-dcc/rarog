@@ -100,7 +100,7 @@ def synthesize(buffers, func_name="main", alignment=None):
         "  }",
         "",
         "  func.func @main() {",
-        "    func.call @tf2onnx() : () -> ()",
+        f"    func.call @{func_name}() : () -> ()",
         "    return",
         "  }",
         "}"

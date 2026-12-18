@@ -9,7 +9,7 @@ then
     exit $RETURN_CODE
 fi
 
-echo -e "Processing dynamic allocation $(basename $MODEL_PATH)/$MODEL_NAME"
+echo -e "Processing dynamic allocation $MODEL_PATH/$MODEL_NAME"
 
 if ! [ -f $DYNAMIC_BINARY ] || $FRESH
 then

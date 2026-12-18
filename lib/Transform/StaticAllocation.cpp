@@ -1,6 +1,6 @@
 #include "FirstFitAllocation.h"
-#include "IdeallocAllocation.h"
 #include "ILPAllocation.h"
+#include "IdeallocAllocation.h"
 #include "NaiveAllocation.h"
 
 #include "mlir/Dialect/LLVMIR/LLVMDialect.h"
@@ -40,7 +40,8 @@ public:
 
     LLVM::LLVMFuncOp targetFunc = nullptr;
     for (auto func : module.getOps<LLVM::LLVMFuncOp>()) {
-      if (func.getName() == "torch_jit" || func.getName() == "tf2onnx") {
+      if (func.getName() == "torch_jit" || func.getName() == "tf2onnx" ||
+          func.getName() == "csv2mlir") {
         targetFunc = func;
         break;
       }

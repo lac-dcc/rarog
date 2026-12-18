@@ -22,7 +22,8 @@ struct HoistAllocPass
 
     func::FuncOp targetFunc = nullptr;
     for (auto func : module.getOps<func::FuncOp>()) {
-      if (func.getName() == "torch_jit" || func.getName() == "tf2onnx") {
+      if (func.getName() == "torch_jit" || func.getName() == "tf2onnx" ||
+          func.getName() == "csv2mlir") {
         targetFunc = func;
         break;
       }

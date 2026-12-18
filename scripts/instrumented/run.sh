@@ -17,6 +17,7 @@ fi
 
 $MLIR_RUNNER $LOWERED_MODEL \
     --entry-point-result=void \
+    --shared-libs=$SINK \
     --shared-libs=$INSTRUMENTED_MALLOC \
     --shared-libs=$MLIR_UTILS \
     --shared-libs=$MLIR_C_UTILS > /dev/null 2> $MODEL_OUTPUT

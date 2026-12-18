@@ -19,7 +19,8 @@ struct InstrumentMallocPass
 
     LLVM::LLVMFuncOp targetFunc = nullptr;
     for (auto func : module.getOps<LLVM::LLVMFuncOp>()) {
-      if (func.getName() == "torch_jit" || func.getName() == "tf2onnx") {
+      if (func.getName() == "torch_jit" || func.getName() == "tf2onnx" ||
+          func.getName() == "csv2mlir") {
         targetFunc = func;
         break;
       }
