@@ -25,9 +25,11 @@ std::pair<llvm::SmallVector<size_t>, size_t> idealloc_allocation(
 
   double max_frag = 1.0;
   std::size_t start = 0;
-  std::uint32_t max_lives = 30000;
+  std::uint32_t max_lives = 1000000;
+  std::size_t time_limit = 60;
 
-  auto [placement, sz] = idealloc(std::move(jobs), max_frag, start, max_lives);
+  auto [placement, sz] =
+      idealloc(std::move(jobs), max_frag, start, max_lives, time_limit);
 
   llvm::outs() << "Idealloc found allocation with size " << sz << "\n";
 

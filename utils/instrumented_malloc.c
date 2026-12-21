@@ -5,7 +5,7 @@
 
 void *instrumented_malloc(size_t size) {
   void *ptr = malloc(size);
-  fprintf(stderr, "malloc %p %d\n", ptr, (int)size);
+  fprintf(stderr, "malloc %p %zu\n", ptr, size);
 
   return ptr;
 }
